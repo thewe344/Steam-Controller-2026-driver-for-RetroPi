@@ -1,0 +1,22 @@
+--- a/drivers/hid/hid-steam.c
++++ b/drivers/hid/hid-steam.c
+@@ -47,6 +47,14 @@
+ #include <linux/usb.h>
+ #include "hid-ids.h"
+ 
++/* Backport for older kernels: grip button codes added after 6.12 */
++#ifndef BTN_GRIPL
++#define BTN_GRIPL  0x224
++#define BTN_GRIPR  0x225
++#define BTN_GRIPL2 0x226
++#define BTN_GRIPR2 0x227
++#endif
++
+ MODULE_DESCRIPTION("HID driver for Valve Steam Controller");
+ MODULE_LICENSE("GPL");
+ MODULE_AUTHOR("Rodrigo Rivas Costa <rodrigorivascosta@gmail.com>");
+@@ -2782,3 +2790,4 @@
+ };
+ 
+ module_hid_driver(steam_controller_driver);
++MODULE_VERSION("7.3-backport");
